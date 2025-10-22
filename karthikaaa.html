@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Student Info</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      background: #f0f0f0;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .container {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem;
+      border: 1px solid #ccc;
+      max-width: 600px;
+      margin: 0 auto;
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.07);
+      transition: flex-direction 0.3s;
+    }
+    .item {
+      flex: 1;
+      padding: 0.75rem;
+      border: 1px solid #ddd;
+      background: #fafafa;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Student Info</h1>
+  <div id="student-container" class="container">
+    <div class="item"><strong>Name:</strong> John Doe</div>
+    <div class="item"><strong>Age:</strong> 21</div>
+    <div class="item"><strong>Grade:</strong> A</div>
+  </div>
+  <script>
+    const container = document.getElementById('student-container');
+    function checkWidthAndUpdateLayout() {
+      if (window.innerWidth > 768) {
+        container.style.flexDirection = 'row';
+        container.querySelectorAll('.item').forEach(el => el.style.textAlign = 'left');
+      } else {
+        container.style.flexDirection = 'column';
+        container.querySelectorAll('.item').forEach(el => el.style.textAlign = 'center');
+      }
+    }
+    // Set initial layout
+    checkWidthAndUpdateLayout();
+    // Track resizing
+    window.addEventListener('resize', checkWidthAndUpdateLayout);
+  </script>
+</body>
+</html>
